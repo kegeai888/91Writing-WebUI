@@ -13,42 +13,20 @@ class APIService {
   // 加载用户配置
   loadUserConfig() {
     try {
-      // 检查新的配置结构
-      const configType = localStorage.getItem('apiConfigType') || 'official'
-      
-      let userConfig = null
-      
-      if (configType === 'official') {
-        // 加载官方配置
-        const saved = localStorage.getItem('officialApiConfig')
-        if (saved) {
-          userConfig = JSON.parse(saved)
-        }
-      } else {
-        // 加载自定义配置
-        const saved = localStorage.getItem('customApiConfig')
-        if (saved) {
-          userConfig = JSON.parse(saved)
-        }
+      // 迁移逻辑：将旧的官方配置迁移到自定义配置
+      const hasOfficial = localStorage.getItem('officialApiConfig')
+      const hasCustom = localStorage.getItem('customApiConfig')
+      if (hasOfficial && !hasCustom) {
+        localStorage.setItem('customApiConfig', hasOfficial)
       }
-      
-      // 如果新配置不存在，尝试加载旧的配置（向后兼容）
-      if (!userConfig) {
-        const oldSaved = localStorage.getItem('apiConfig')
-        if (oldSaved) {
-          userConfig = JSON.parse(oldSaved)
-          // 将旧配置迁移到新结构
-          if (configType === 'official') {
-            localStorage.setItem('officialApiConfig', JSON.stringify(userConfig))
-          } else {
-            localStorage.setItem('customApiConfig', JSON.stringify(userConfig))
-          }
-          localStorage.setItem('apiConfigType', configType)
-        }
-      }
-      
-      if (userConfig) {
-        this.config = { ...this.config, ...userConfig }
+      // 清理旧的 localStorage 键
+      localStorage.removeItem('officialApiConfig')
+      localStorage.removeItem('apiConfigType')
+
+      // 加载自定义配置
+      const saved = localStorage.getItem('customApiConfig')
+      if (saved) {
+        this.config = { ...this.config, ...JSON.parse(saved) }
       }
     } catch (error) {
       console.error('加载用户API配置失败:', error)
@@ -63,18 +41,9 @@ class APIService {
   // 更新API配置
   updateConfig(newConfig) {
     this.config = { ...this.config, ...newConfig }
-    // 保存到localStorage（根据配置类型保存到对应位置）
+    // 保存到localStorage
     try {
-      const configType = localStorage.getItem('apiConfigType') || 'official'
-      
-      if (configType === 'official') {
-        localStorage.setItem('officialApiConfig', JSON.stringify(this.config))
-      } else {
-        localStorage.setItem('customApiConfig', JSON.stringify(this.config))
-      }
-      
-      // 同时更新旧的配置键以保持兼容性
-      localStorage.setItem('apiConfig', JSON.stringify(this.config))
+      localStorage.setItem('customApiConfig', JSON.stringify(this.config))
     } catch (error) {
       console.error('保存API配置失败:', error)
     }

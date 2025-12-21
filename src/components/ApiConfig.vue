@@ -9,69 +9,16 @@
           </el-tag>
         </div>
       </template>
-      
-      <!-- 配置类型选择 -->
-      <div class="config-type-selector">
-        <el-radio-group v-model="configType" @change="onConfigTypeChange">
-          <el-radio-button label="official">🏢 91写作官方API</el-radio-button>
-          <el-radio-button label="custom">⚙️ 自定义API配置</el-radio-button>
-        </el-radio-group>
-      </div>
 
       <!-- 主要内容区域 - 左右分栏 -->
       <div class="config-main-content">
         <!-- 左侧：配置说明 -->
         <div class="config-tips-panel">
-          <!-- 官方配置说明 -->
-          <div v-if="configType === 'official'" class="config-tips official-tips">
-            <h4>🏢 官方默认配置</h4>
+          <div class="config-tips">
+            <h4>⚙️ API配置</h4>
             <div class="tips-content">
-              <p><strong>推荐新手使用</strong>，不会自己获取API和配置大模型的用户可以选择91写作官方推出的，API，只需输入密钥即可。采用<strong>按次计费</strong>模式，价格透明。</p>
-              
-                             <div class="model-info">
-                 <h5>推荐模型：</h5>
-                 <ul>
-                   <li><strong>Claude-4 Sonnet</strong> - ￥0.1/次（默认）</li>
-                   <li><strong>Claude Opus 4</strong> - ￥0.5/次（顶级）</li>
-                   <li><strong>Claude-3.7 Thinking</strong> - ￥0.2/次（推理）</li>
-                   <li><strong>Claude-3.7 Sonnet</strong> - ￥0.1/次（经济）</li>
-                 </ul>
-               </div>
-              
-               <div class="usage-steps">
-                 <h5>使用步骤：</h5>
-                 <ol>
-                   <li>输入API密钥</li>
-                   <li>选择模型（推荐Claude-4 Sonnet）</li>
-                   <li>保存配置即可使用</li>
-                   <li><strong>问题交流QQ群：468734087</strong></li>
-                 </ol>
-               </div>
+              <p>支持openai格式API，可配置任意兼容的API服务。</p>
 
-
-               <div class="usage-steps">
-                 <h5>使用教程：</h5>
-                 <ol>
-                   <li><a href="https://www.bilibili.com/video/BV1keKgzaER2" target="_blank">API配置教程</a></li>
-                   <li><a href="https://www.bilibili.com/video/BV1AYKgzAEne" target="_blank">本地部署及线上部署教程</a></li>
-                  </ol>
-               </div>
-              
-              <div class="purchase-info">
-                <p>购买API密钥</p>
-                <el-button type="primary" size="small" @click="openPurchaseLink">
-                  前往购买
-                </el-button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 自定义配置说明 -->
-          <div v-else class="config-tips custom-tips">
-            <h4>⚙️ 自定义配置</h4>
-            <div class="tips-content">
-              <p><strong>适合高级用户</strong>，仅支持openai格式API。</p>
-              
               <div class="params-info">
                 <h5>参数说明：</h5>
                 <ul>
@@ -82,7 +29,7 @@
                   <li><strong>创造性</strong> - 0保守，1创新</li>
                 </ul>
               </div>
-              
+
               <div class="supported-apis">
                 <h5>特殊说明：</h5>
                 <ul>
@@ -92,13 +39,13 @@
               </div>
 
               <div class="usage-steps">
-                 <h5>使用教程：</h5>
-                 <ol>
-                   <li><a href="https://www.bilibili.com/video/BV1keKgzaER2" target="_blank">API配置教程</a></li>
-                   <li><a href="https://www.bilibili.com/video/BV1AYKgzAEne" target="_blank">本地部署及线上部署教程</a></li>
-                  </ol>
-               </div>
-              
+                <h5>使用教程：</h5>
+                <ol>
+                  <li><a href="https://www.bilibili.com/video/BV1keKgzaER2" target="_blank">API配置教程</a></li>
+                  <li><a href="https://www.bilibili.com/video/BV1AYKgzAEne" target="_blank">本地部署及线上部署教程</a></li>
+                </ol>
+              </div>
+
               <div class="tips-note">
                 <p>💡 建议先测试连接再保存配置</p>
               </div>
@@ -108,107 +55,18 @@
 
         <!-- 右侧：配置表单 -->
         <div class="config-form-panel">
-          <!-- 官方默认配置 -->
-          <div v-if="configType === 'official'" class="official-config">
-            <el-alert 
-              title="官方默认配置" 
-              type="info" 
+          <div class="custom-config">
+            <el-alert
+              title="API配置"
+              type="info"
               :closable="false"
               show-icon
             >
               <template #default>
-                使用官方推荐的API服务，稳定可靠。
+                配置您的API服务地址和模型参数。
               </template>
             </el-alert>
-            
-            <el-form :model="officialForm" label-width="80px" size="small" class="config-form">
-              <el-form-item label="API密钥" required>
-                <el-input
-                  v-model="officialForm.apiKey"
-                  type="password"
-                  placeholder="请输入API密钥"
-                  show-password
-                  clearable
-                />
-              </el-form-item>
-              
-              <el-form-item label="API地址">
-                <el-input
-                  v-model="officialForm.baseURL"
-                  placeholder="官方API地址"
-                  :disabled="true"
-                />
-                <div class="form-tip">官方优化地址，无需修改</div>
-              </el-form-item>
-              
-              <el-form-item label="推荐模型">
-                <el-select v-model="officialForm.selectedModel" placeholder="选择推荐模型">
-                  <el-option
-                    v-for="model in officialModels"
-                    :key="model.id"
-                    :label="model.name"
-                    :value="model.id"
-                  >
-                    <div class="model-option">
-                      <span class="model-name">{{ model.name }}</span>
-                      <span class="model-price">{{ model.price }}</span>
-                    </div>
-                    <div class="model-description">{{ model.description }}</div>
-                  </el-option>
-                </el-select>
-              </el-form-item>
-              
-              <el-form-item label="最大Token">
-                <div class="max-tokens-control">
-                  <el-checkbox v-model="officialForm.unlimitedTokens" @change="handleOfficialUnlimitedTokensChange">
-                    无限制Token
-                  </el-checkbox>
-                  <el-input-number
-                    v-if="!officialForm.unlimitedTokens"
-                    v-model="officialForm.maxTokens"
-                    :min="1"
-                    :max="10000000"
-                    :step="1000"
-                    style="width: 100%"
-                  />
-                </div>
-              </el-form-item>
-              
-              <el-form-item label="创造性">
-                <el-slider
-                  v-model="officialForm.temperature"
-                  :min="0"
-                  :max="1"
-                  :step="0.1"
-                  :format-tooltip="formatTemperature"
-                  show-tooltip
-                />
-              </el-form-item>
-              
-              <el-form-item>
-                <el-button type="primary" @click="saveOfficialConfig" :loading="validating">
-                  {{ validating ? '验证中...' : '保存配置' }}
-                </el-button>
-                <el-button @click="testOfficialConnection" :loading="validating">
-                  测试连接
-                </el-button>
-              </el-form-item>
-            </el-form>
-          </div>
 
-          <!-- 自定义配置 -->
-          <div v-else class="custom-config">
-            <el-alert 
-              title="自定义配置" 
-              type="warning" 
-              :closable="false"
-              show-icon
-            >
-              <template #default>
-                高级用户可自定义API地址和模型参数。
-              </template>
-            </el-alert>
-            
             <el-form :model="customForm" label-width="80px" size="small" class="config-form">
               <el-form-item label="API密钥" required>
                 <el-input
@@ -219,18 +77,18 @@
                   clearable
                 />
               </el-form-item>
-              
+
               <el-form-item label="API地址" required>
                 <el-input
                   v-model="customForm.baseURL"
-                  placeholder="https://api.openai.com/v1"
+                  placeholder="https://api.kegeai.top/v1"
                   clearable
                 />
               </el-form-item>
-              
+
               <el-form-item label="模型选择">
-                <el-select 
-                  v-model="customForm.selectedModel" 
+                <el-select
+                  v-model="customForm.selectedModel"
                   placeholder="选择模型"
                   filterable
                   allow-create
@@ -248,7 +106,7 @@
                   </el-option>
                 </el-select>
               </el-form-item>
-              
+
               <el-form-item label="自定义模型">
                 <div class="custom-model-input">
                   <el-input
@@ -271,10 +129,10 @@
                   </el-tag>
                 </div>
               </el-form-item>
-              
+
               <el-form-item label="最大Token">
                 <div class="max-tokens-control">
-                  <el-checkbox v-model="customForm.unlimitedTokens" @change="handleCustomUnlimitedTokensChange">
+                  <el-checkbox v-model="customForm.unlimitedTokens" @change="handleUnlimitedTokensChange">
                     无限制Token
                   </el-checkbox>
                   <el-input-number
@@ -287,7 +145,7 @@
                   />
                 </div>
               </el-form-item>
-              
+
               <el-form-item label="创造性">
                 <el-slider
                   v-model="customForm.temperature"
@@ -298,15 +156,15 @@
                   show-tooltip
                 />
               </el-form-item>
-              
+
               <el-form-item>
-                <el-button type="primary" @click="saveCustomConfig" :loading="validating">
+                <el-button type="primary" @click="saveConfig" :loading="validating">
                   {{ validating ? '验证中...' : '保存配置' }}
                 </el-button>
-                <el-button @click="testCustomConnection" :loading="validating">
+                <el-button @click="testConnection" :loading="validating">
                   测试连接
                 </el-button>
-                <el-button @click="resetCustomConfig">重置</el-button>
+                <el-button @click="resetConfig">重置</el-button>
               </el-form-item>
             </el-form>
           </div>
@@ -326,55 +184,16 @@ const store = useNovelStore()
 const validating = ref(false)
 const customModelInput = ref('')
 const customModels = ref([])
-const configType = ref('official') // 'official' 或 'custom'
-
-// 官方默认配置
-const officialForm = reactive({
-  apiKey: '',
-  baseURL: 'https://ai.91hub.vip/v1',
-  selectedModel: 'claude-4-sonnet',
-  maxTokens: 2000000,
-  unlimitedTokens: false,
-  temperature: 0.7
-})
 
 // 自定义配置
 const customForm = reactive({
   apiKey: '',
-  baseURL: 'https://api.openai.com/v1',
+  baseURL: 'https://api.kegeai.top/v1',
   selectedModel: 'gpt-3.5-turbo',
   maxTokens: 2000000,
   unlimitedTokens: false,
   temperature: 0.7
 })
-
-// 官方推荐模型（带价格）
-const officialModels = [
-  {
-    id: 'claude-4-sonnet',
-    name: 'Claude-4 Sonnet',
-    description: '最新一代Claude模型，擅长创意写作和长文本处理',
-    price: '￥0.1/次'
-  },
-  {
-    id: 'claude-opus-4-20250514',
-    name: 'Claude Opus 4',
-    description: '最强性能Claude模型，顶级创作能力',
-    price: '￥0.5/次'
-  },
-  {
-    id: 'claude-3-7-sonnet-thinking',
-    name: 'Claude-3.7 Sonnet Thinking',
-    description: '具备思维链的Claude模型，逻辑推理强',
-    price: '￥0.2/次'
-  },
-  {
-    id: 'claude-3-7-sonnet-20250219',
-    name: 'Claude-3.7 Sonnet',
-    description: '高性能版本，平衡性能与成本',
-    price: '￥0.1/次'
-  }
-]
 
 // 自定义配置可选模型
 const defaultModels = [
@@ -417,88 +236,8 @@ const formatTemperature = (value) => {
   return '创新'
 }
 
-// 打开购买链接
-const openPurchaseLink = () => {
-  window.open('https://item.taobao.com/item.htm?ft=t&id=938261705242', '_blank')
-}
-
-// 配置类型切换
-const onConfigTypeChange = (type) => {
-  configType.value = type
-  // 根据配置类型更新store中的配置
-  const currentForm = type === 'official' ? officialForm : customForm
-  store.updateApiConfig(currentForm, type)
-  store.switchConfigType(type)
-}
-
-// 官方配置相关方法
-const handleOfficialUnlimitedTokensChange = () => {
-  if (officialForm.unlimitedTokens) {
-    officialForm.maxTokens = null
-  } else {
-    officialForm.maxTokens = 2000000
-  }
-}
-
-const saveOfficialConfig = async () => {
-  if (!officialForm.apiKey) {
-    ElMessage.warning('请输入API密钥')
-    return
-  }
-  
-  // 确保官方配置始终使用正确的API地址
-  officialForm.baseURL = 'https://ai.91hub.vip/v1'
-  
-  validating.value = true
-  try {
-    // 使用新的store API，指定配置类型为官方配置
-    store.updateApiConfig(officialForm, 'official')
-    store.switchConfigType('official')
-    const isValid = await store.validateApiKey()
-    
-    if (isValid) {
-      ElMessage.success('官方配置保存成功')
-      localStorage.setItem('officialApiConfig', JSON.stringify(officialForm))
-    } else {
-      ElMessage.error('API密钥验证失败，请检查配置')
-    }
-  } catch (error) {
-    ElMessage.error('配置保存失败：' + error.message)
-  } finally {
-    validating.value = false
-  }
-}
-
-const testOfficialConnection = async () => {
-  if (!officialForm.apiKey) {
-    ElMessage.warning('请先输入API密钥')
-    return
-  }
-  
-  // 确保官方配置始终使用正确的API地址
-  officialForm.baseURL = 'https://ai.91hub.vip/v1'
-  
-  validating.value = true
-  try {
-    // 使用新的store API进行测试
-    store.updateApiConfig(officialForm, 'official')
-    store.switchConfigType('official')
-    const isValid = await store.validateApiKey()
-    
-    if (isValid) {
-      ElMessage.success('官方配置连接测试成功')
-    } else {
-      ElMessage.error('连接测试失败')
-    }
-  } catch (error) {
-    ElMessage.error('连接测试失败：' + error.message)
-  } finally {
-    validating.value = false
-  }
-}
-
 // 自定义配置相关方法
-const handleCustomUnlimitedTokensChange = () => {
+const handleUnlimitedTokensChange = () => {
   if (customForm.unlimitedTokens) {
     customForm.maxTokens = null
   } else {
@@ -509,19 +248,19 @@ const handleCustomUnlimitedTokensChange = () => {
 const addCustomModel = () => {
   const modelName = customModelInput.value.trim()
   if (!modelName) return
-  
+
   const exists = availableModels.value.some(model => model.id === modelName)
   if (exists) {
     ElMessage.warning('该模型已存在')
     return
   }
-  
+
   customModels.value.push({
     id: modelName,
     name: modelName,
     description: '自定义模型'
   })
-  
+
   customModelInput.value = ''
   ElMessage.success('自定义模型添加成功')
   saveCustomModels()
@@ -531,11 +270,11 @@ const removeCustomModel = (modelId) => {
   const index = customModels.value.findIndex(model => model.id === modelId)
   if (index > -1) {
     customModels.value.splice(index, 1)
-    
+
     if (customForm.selectedModel === modelId) {
       customForm.selectedModel = 'gpt-3.5-turbo'
     }
-    
+
     ElMessage.success('自定义模型删除成功')
     saveCustomModels()
   }
@@ -556,21 +295,20 @@ const loadCustomModels = () => {
   }
 }
 
-const saveCustomConfig = async () => {
+const saveConfig = async () => {
   if (!customForm.apiKey) {
     ElMessage.warning('请输入API密钥')
     return
   }
-  
+
   validating.value = true
   try {
-    // 使用新的store API，指定配置类型为自定义配置
-    store.updateApiConfig(customForm, 'custom')
-    store.switchConfigType('custom')
+    // 使用新的store API
+    store.updateApiConfig(customForm)
     const isValid = await store.validateApiKey()
-    
+
     if (isValid) {
-      ElMessage.success('自定义配置保存成功')
+      ElMessage.success('配置保存成功')
       localStorage.setItem('customApiConfig', JSON.stringify(customForm))
     } else {
       ElMessage.error('API密钥验证失败，请检查配置')
@@ -582,21 +320,20 @@ const saveCustomConfig = async () => {
   }
 }
 
-const testCustomConnection = async () => {
+const testConnection = async () => {
   if (!customForm.apiKey) {
     ElMessage.warning('请先输入API密钥')
     return
   }
-  
+
   validating.value = true
   try {
     // 使用新的store API进行测试
-    store.updateApiConfig(customForm, 'custom')
-    store.switchConfigType('custom')
+    store.updateApiConfig(customForm)
     const isValid = await store.validateApiKey()
-    
+
     if (isValid) {
-      ElMessage.success('自定义配置连接测试成功')
+      ElMessage.success('连接测试成功')
     } else {
       ElMessage.error('连接测试失败')
     }
@@ -607,57 +344,22 @@ const testCustomConnection = async () => {
   }
 }
 
-const resetCustomConfig = () => {
+const resetConfig = () => {
   Object.assign(customForm, {
     apiKey: '',
-    baseURL: 'https://api.openai.com/v1',
+    baseURL: 'https://api.kegeai.top/v1',
     selectedModel: 'gpt-3.5-turbo',
     maxTokens: 2000000,
     unlimitedTokens: false,
     temperature: 0.7
   })
   localStorage.removeItem('customApiConfig')
-  ElMessage.success('自定义配置已重置')
+  ElMessage.success('配置已重置')
 }
 
 // 加载保存的配置
 const loadSavedConfig = () => {
-  // 加载配置类型
-  const savedType = localStorage.getItem('apiConfigType') || 'official'
-  configType.value = savedType
-  
-  // 加载官方配置 - 只允许加载API密钥，其他参数保持默认值
-  const savedOfficial = localStorage.getItem('officialApiConfig')
-  if (savedOfficial) {
-    try {
-      const config = JSON.parse(savedOfficial)
-      // 官方配置只允许覆盖API密钥，其他参数（特别是baseURL）保持默认值
-      if (config.apiKey) {
-        officialForm.apiKey = config.apiKey
-      }
-      // 其他参数可以覆盖，但baseURL必须保持官方地址
-      if (config.selectedModel) {
-        officialForm.selectedModel = config.selectedModel
-      }
-      if (config.maxTokens !== undefined) {
-        officialForm.maxTokens = config.maxTokens
-      }
-      if (config.unlimitedTokens !== undefined) {
-        officialForm.unlimitedTokens = config.unlimitedTokens
-      } else if (config.maxTokens === null) {
-        officialForm.unlimitedTokens = true
-      }
-      if (config.temperature !== undefined) {
-        officialForm.temperature = config.temperature
-      }
-      // 强制保持官方API地址，不允许被覆盖
-      officialForm.baseURL = 'https://ai.91hub.vip/v1'
-    } catch (error) {
-      console.error('加载官方配置失败:', error)
-    }
-  }
-  
-  // 加载自定义配置 - 完全独立的数据源
+  // 加载自定义配置
   const savedCustom = localStorage.getItem('customApiConfig')
   if (savedCustom) {
     try {
@@ -667,14 +369,12 @@ const loadSavedConfig = () => {
       }
       Object.assign(customForm, config)
     } catch (error) {
-      console.error('加载自定义配置失败:', error)
+      console.error('加载配置失败:', error)
     }
   }
-  
-  // 应用当前配置类型的配置到store
-  const currentForm = configType.value === 'official' ? officialForm : customForm
-  store.updateApiConfig(currentForm, configType.value)
-  store.switchConfigType(configType.value)
+
+  // 应用配置到store
+  store.updateApiConfig(customForm)
 }
 
 onMounted(() => {
@@ -700,11 +400,6 @@ onMounted(() => {
   align-items: center;
 }
 
-.config-type-selector {
-  margin-bottom: 20px;
-  text-align: center;
-}
-
 /* 主要内容区域 - 左右分栏布局 */
 .config-main-content {
   display: grid;
@@ -719,41 +414,32 @@ onMounted(() => {
 }
 
 .config-tips {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 8px;
-  padding: 20px;
-  height: 100%;
-}
-
-.config-tips.official-tips {
-  background: #e8f4fd;
-  border-color: #b3d9f7;
-}
-
-.config-tips.custom-tips {
-  background: #fef4e8;
-  border-color: #f7d9b3;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .config-tips h4 {
-  margin: 0 0 12px 0;
-  color: #2c3e50;
-  font-size: 16px;
+  margin: 0 0 16px 0;
+  font-size: 20px;
   font-weight: 600;
 }
 
-.config-tips h5 {
-  margin: 16px 0 8px 0;
-  color: #34495e;
+.tips-content {
   font-size: 14px;
-  font-weight: 600;
+  line-height: 1.6;
 }
 
 .tips-content p {
-  margin: 0 0 12px 0;
-  color: #5a6c7d;
-  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.tips-content h5 {
+  margin: 16px 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .tips-content ul,
@@ -763,70 +449,47 @@ onMounted(() => {
 }
 
 .tips-content li {
-  margin-bottom: 4px;
-  color: #5a6c7d;
-  line-height: 1.4;
-  font-size: 13px;
+  margin: 6px 0;
 }
 
-.purchase-info {
-  margin-top: 16px;
-  padding: 12px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  text-align: center;
+.tips-content a {
+  color: #fff;
+  text-decoration: underline;
 }
 
-.purchase-info p {
-  margin: 0 0 8px 0;
-  font-size: 13px;
+.tips-content a:hover {
+  opacity: 0.8;
+}
+
+.params-info,
+.supported-apis,
+.usage-steps {
+  margin-bottom: 16px;
 }
 
 .tips-note {
   margin-top: 16px;
-  padding: 8px 12px;
-  background: #fff3cd;
-  border: 1px solid #ffeaa7;
-  border-radius: 4px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid #ffd700;
 }
 
 .tips-note p {
   margin: 0;
-  font-size: 12px;
-  color: #856404;
+  font-weight: 500;
 }
 
 /* 右侧配置表单面板 */
 .config-form-panel {
-  min-height: 400px;
+  background: #f8f9fa;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .config-form {
-  margin-top: 16px;
-  padding: 0 8px;
-}
-
-.model-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.model-name {
-  font-weight: 500;
-}
-
-.model-price {
-  color: #F56C6C;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.model-description {
-  color: #909399;
-  font-size: 12px;
-  margin-top: 2px;
+  margin-top: 20px;
 }
 
 .form-tip {
@@ -838,7 +501,6 @@ onMounted(() => {
 .custom-model-input {
   display: flex;
   gap: 8px;
-  margin-bottom: 8px;
 }
 
 .custom-models-list {
@@ -852,47 +514,13 @@ onMounted(() => {
 }
 
 /* 响应式布局 */
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .config-main-content {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
-  
-  .config-tips-panel,
-  .config-form-panel {
+
+  .config-tips-panel {
     min-height: auto;
   }
-  
-  .config-card {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 1200px) and (min-width: 901px) {
-  .config-main-content {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-}
-
-:deep(.el-form-item__label) {
-  font-weight: 500;
-}
-
-:deep(.el-slider__runway) {
-  margin: 16px 0;
-}
-
-:deep(.el-radio-button__inner) {
-  padding: 10px 20px;
-  font-weight: 500;
-}
-
-:deep(.el-alert) {
-  margin-bottom: 16px;
-}
-
-.official-config, .custom-config {
-  min-height: 350px;
 }
 </style>

@@ -1,7 +1,7 @@
 {
   "openai": {
     "apiKey": "",
-    "baseURL": "",
+    "baseURL": "https://api.kegeai.top/v1",
     "models": [],
     "defaultModel": "",
     "maxTokens": null,

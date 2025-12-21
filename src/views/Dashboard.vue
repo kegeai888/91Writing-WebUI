@@ -95,21 +95,6 @@
               style="width: 220px"
               placeholder="选择模型"
             >
-              <!-- 官方模型组 -->
-              <el-option-group label="🏢 91写作官方模型">
-                <el-option
-                  v-for="model in officialModels"
-                  :key="model.id"
-                  :label="model.name"
-                  :value="model.id"
-                >
-                  <span>{{ model.name }}</span>
-                  <span style="float: right; color: #8492a6; font-size: 12px">
-                    {{ model.price }}
-                  </span>
-                </el-option>
-              </el-option-group>
-              
               <!-- 自定义模型组 -->
               <el-option-group label="⚙️ 自定义模型" v-if="customModels.length > 0">
                 <el-option
@@ -205,34 +190,6 @@ const currentApiConfig = computed(() => {
   return novelStore.getCurrentApiConfig()
 })
 
-// 官方模型列表（固定）
-const officialModels = computed(() => [
-  {
-    id: 'claude-4-sonnet',
-    name: 'Claude-4 Sonnet',
-    description: '最新一代Claude模型，擅长创意写作和长文本处理',
-    price: '￥0.1/次'
-  },
-  {
-    id: 'claude-opus-4-20250514',
-    name: 'Claude Opus 4',
-    description: '最强性能Claude模型，顶级创作能力',
-    price: '￥0.5/次'
-  },
-  {
-    id: 'claude-3-7-sonnet-thinking',
-    name: 'Claude-3.7 Sonnet Thinking',
-    description: '具备思维链的Claude模型，逻辑推理强',
-    price: '￥0.2/次'
-  },
-  {
-    id: 'claude-3-7-sonnet-20250219',
-    name: 'Claude-3.7 Sonnet',
-    description: '高性能版本，平衡性能与成本',
-    price: '￥0.1/次'
-  }
-])
-
 // 自定义模型列表（从API配置中读取）
 const customModels = computed(() => {
   // 依赖于 forceUpdate 来强制重新计算
@@ -311,32 +268,10 @@ const pageTitle = computed(() => {
   return titleMap[route.path] || '首页'
 })
 
-// 获取当前配置类型的函数
+// 获取当前配置类型的函数（已简化，不再需要配置类型）
 const getCurrentConfigType = () => {
-  try {
-    // 从localStorage获取配置类型
-    const savedConfigType = localStorage.getItem('apiConfigType')
-    console.log('从localStorage获取的配置类型:', savedConfigType) // 调试日志
-    
-    // 如果没有保存的配置类型，尝试通过API地址判断
-    if (!savedConfigType && isApiConfigured.value && currentApiConfig.value) {
-      const baseURL = currentApiConfig.value.baseURL
-      console.log('API地址:', baseURL) // 调试日志
-      
-      if (baseURL && baseURL.includes('91hub.vip')) {
-        console.log('通过API地址判断为官方配置') // 调试日志
-        return 'official'
-      } else {
-        console.log('通过API地址判断为自定义配置') // 调试日志
-        return 'custom'
-      }
-    }
-    
-    return savedConfigType || 'official'
-  } catch (error) {
-    console.error('获取配置类型失败:', error)
-    return 'official'
-  }
+  // 现在只有一种配置类型
+  return 'custom'
 }
 
 // 方法
@@ -366,100 +301,51 @@ const handleAnnouncementClose = () => {
 const handleModelChange = (modelId) => {
   try {
     console.log('切换模型:', modelId) // 调试日志
-    
-    // 判断选择的是官方模型还是自定义模型
-    const isOfficialModel = officialModels.value.find(m => m.id === modelId)
-    const isCustomModel = customModels.value.find(m => m.id === modelId)
-    
+
+    // 加载自定义配置的基础参数
+    const savedConfig = localStorage.getItem('customApiConfig')
     let newConfig = {}
-    let newConfigType = ''
-    
-    if (isOfficialModel) {
-      console.log('选择了官方模型，切换到官方配置') // 调试日志
-      // 选择了官方模型，切换到官方配置
-      newConfigType = 'official'
-      
-      // 加载官方配置的基础参数
-      const savedOfficialConfig = localStorage.getItem('officialApiConfig')
-      if (savedOfficialConfig) {
-        newConfig = JSON.parse(savedOfficialConfig)
-      } else {
-        // 如果没有保存的官方配置，使用默认值
-        newConfig = {
-          baseURL: 'https://ai.91hub.vip/v1',
-          maxTokens: 2000000,
-          unlimitedTokens: false,
-          temperature: 0.7,
-          apiKey: '' // 需要用户配置
-        }
-      }
-      newConfig.selectedModel = modelId
-      
-      // 保存配置类型
-      localStorage.setItem('apiConfigType', 'official')
-      // 保存官方配置
-      localStorage.setItem('officialApiConfig', JSON.stringify(newConfig))
-      
-    } else if (isCustomModel) {
-      console.log('选择了自定义模型，切换到自定义配置') // 调试日志
-      // 选择了自定义模型，切换到自定义配置
-      newConfigType = 'custom'
-      
-      // 加载自定义配置的基础参数
-      const savedCustomConfig = localStorage.getItem('customApiConfig')
-      if (savedCustomConfig) {
-        newConfig = JSON.parse(savedCustomConfig)
-      } else {
-        // 如果没有保存的自定义配置，使用默认值
-        newConfig = {
-          baseURL: 'https://api.openai.com/v1',
-          maxTokens: 2000000,
-          unlimitedTokens: false,
-          temperature: 0.7,
-          apiKey: '' // 需要用户配置
-        }
-      }
-      newConfig.selectedModel = modelId
-      
-      // 保存配置类型
-      localStorage.setItem('apiConfigType', 'custom')
-      // 保存自定义配置
-      localStorage.setItem('customApiConfig', JSON.stringify(newConfig))
-      
+
+    if (savedConfig) {
+      newConfig = JSON.parse(savedConfig)
     } else {
-      console.error('未知的模型类型:', modelId)
-      ElMessage.error('未知的模型类型')
-      return
+      // 如果没有保存的配置，使用默认值
+      newConfig = {
+        baseURL: 'https://api.kegeai.top/v1',
+        maxTokens: 2000000,
+        unlimitedTokens: false,
+        temperature: 0.7,
+        apiKey: '' // 需要用户配置
+      }
     }
-    
-    // 更新当前配置类型
-    configType.value = newConfigType
-    
-    // 更新store中的API配置，使用新的分离配置系统
-    novelStore.updateApiConfig(newConfig, newConfigType)
-    novelStore.switchConfigType(newConfigType)
-    
+    newConfig.selectedModel = modelId
+
+    // 保存配置
+    localStorage.setItem('customApiConfig', JSON.stringify(newConfig))
+
+    // 更新store中的API配置
+    novelStore.updateApiConfig(newConfig)
+
     // 强制更新界面
     forceUpdate.value++
-    
+
     const modelName = getModelDisplayName(modelId)
-    const configTypeName = newConfigType === 'official' ? '官方配置' : '自定义配置'
-    
+
     // 检查是否需要配置API密钥
     const needsApiKey = !newConfig.apiKey || newConfig.apiKey.trim() === ''
-    
+
     if (needsApiKey) {
-      ElMessage.warning(`已切换到${configTypeName}: ${modelName}，请先配置API密钥`)
+      ElMessage.warning(`已切换到模型: ${modelName}，请先配置API密钥`)
       // 可以考虑自动打开API配置对话框
       setTimeout(() => {
         showApiConfig.value = true
       }, 1000)
     } else {
-      ElMessage.success(`已切换到${configTypeName}: ${modelName}`)
+      ElMessage.success(`已切换到模型: ${modelName}`)
     }
-    
-    console.log('配置切换完成:', { configType: newConfigType, config: newConfig, needsApiKey }) // 调试日志
-    
+
+    console.log('配置切换完成:', { config: newConfig, needsApiKey }) // 调试日志
+
   } catch (error) {
     console.error('切换模型失败:', error)
     ElMessage.error('切换模型失败: ' + error.message)
@@ -467,34 +353,26 @@ const handleModelChange = (modelId) => {
 }
 
 const getModelDisplayName = (modelId) => {
-  // 先在官方模型中查找
-  let model = officialModels.value.find(m => m.id === modelId)
+  // 在自定义模型中查找
+  const model = customModels.value.find(m => m.id === modelId)
   if (model) return model.name
-  
-  // 再在自定义模型中查找
-  model = customModels.value.find(m => m.id === modelId)
-  if (model) return model.name
-  
-  // 都找不到就返回原ID
+
+  // 找不到就返回原ID
   return modelId
 }
 
 // 初始化模型选择器
 const initializeModelSelector = () => {
   try {
-    // 获取配置类型
-    const savedConfigType = localStorage.getItem('apiConfigType') || 'official'
-    configType.value = savedConfigType
-    
     // 获取当前选中的模型
     if (isApiConfigured.value && currentApiConfig.value) {
       currentModel.value = currentApiConfig.value.selectedModel || ''
     }
-    
+
     // 强制更新模型列表
     forceUpdate.value++
-    
-    console.log('模型选择器初始化完成, 配置类型:', savedConfigType, '当前模型:', currentModel.value) // 调试日志
+
+    console.log('模型选择器初始化完成, 当前模型:', currentModel.value) // 调试日志
   } catch (error) {
     console.error('初始化模型选择器失败:', error)
   }
@@ -512,7 +390,7 @@ watch(() => [isApiConfigured.value, currentApiConfig.value], () => {
 
 // 监听localStorage变化的函数
 const handleStorageChange = (event) => {
-  if (event.key === 'apiConfigType' || event.key === 'officialApiConfig' || event.key === 'customApiConfig' || event.key === 'customModels') {
+  if (event.key === 'customApiConfig' || event.key === 'customModels') {
     console.log('检测到localStorage配置变化:', event.key, event.newValue) // 调试日志
     // 延迟执行，确保数据已更新
     setTimeout(() => {
@@ -526,19 +404,22 @@ onMounted(() => {
   initializeModelSelector()
   // 监听localStorage变化
   window.addEventListener('storage', handleStorageChange)
-  
+
   // 手动触发一次检查（处理同页面内的变化）
   const checkConfigChange = () => {
-    const currentType = localStorage.getItem('apiConfigType')
-    if (currentType !== configType.value) {
-      console.log('检测到配置类型变化:', configType.value, '->', currentType)
-      initializeModelSelector()
+    // 简化检查逻辑，只检查配置是否变化
+    if (isApiConfigured.value && currentApiConfig.value) {
+      const savedModel = currentApiConfig.value.selectedModel
+      if (savedModel !== currentModel.value) {
+        console.log('检测到模型变化:', currentModel.value, '->', savedModel)
+        initializeModelSelector()
+      }
     }
   }
-  
+
   // 定期检查配置变化（处理同页面内的localStorage变化）
   const intervalId = setInterval(checkConfigChange, 1000)
-  
+
   // 保存interval ID以便清理
   window.modelSelectorInterval = intervalId
 })
