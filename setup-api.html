@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>API 配置</title>
+</head>
+<body>
+    <h2>正在配置 API...</h2>
+    <script>
+        // 配置自定义 API
+        const customConfig = {
+            apiKey: 'sk-ln9KEJJtsqH6WOegRNl0Bx3W5BASxj9yIxzwfvqqh3RufTZk',
+            baseURL: 'https://api.openai.com/v1',
+            selectedModel: 'gpt-4o',
+            maxTokens: 2000000,
+            unlimitedTokens: false,
+            temperature: 0.7
+        };
+
+        // 保存配置
+        localStorage.setItem('customApiConfig', JSON.stringify(customConfig));
+        localStorage.setItem('apiConfigType', 'custom');
+        localStorage.setItem('apiConfig', JSON.stringify(customConfig));
+
+        document.body.innerHTML = '<h2 style="color: green;">✅ API 配置成功！</h2><p>配置信息：</p><ul><li>API: OpenAI 官方</li><li>模型: gpt-4o</li><li>Key: sk-ln9K...（已保存）</li></ul><p><a href="/">返回首页开始创作</a></p>';
+
+        // 3秒后自动跳转
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 3000);
+    </script>
+</body>
+</html>

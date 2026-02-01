@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "customApi": {
+    "apiKey": "sk-ln9KEJJtsqH6WOegRNl0Bx3W5BASxj9yIxzwfvqqh3RufTZk",
+    "baseURL": "https://api.kegeai.top/v1",
+    "selectedModel": "gpt-4o",
+    "temperature": 0.7,
+    "maxTokens": 2000000
+  },
+  "_comment": "修改此文件后刷新页面即可生效"
+}

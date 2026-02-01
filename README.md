@@ -164,7 +164,7 @@ npm >= 8.0.0 或 pnpm >= 7.0.0 (推荐)
 ### 安装与运行
 ```bash
 # 克隆仓库
-git clone https://github.com/ponysb/91Writing.git
+git clone https://github.com/qq36545/91Writing
 cd 91-writer
 
 # 安装依赖
@@ -255,26 +255,6 @@ pnpm build
 
 ## 🤝 社区与支持
 
-### 📞 联系方式
-- 🐛 **Bug反馈**: [GitHub Issues](../../issues)
-- 💡 **功能建议**: [GitHub Discussions](../../discussions)
-- 📧 **邮箱支持**: 1090879115@qq.com
-- 🐧 **QQ交流群**: 
-
-<img src=".\image\qrcode_1749609318081.jpg" style="width: 200px;" />
-
-**微信公众号：**:
-
-<img src=".\image\qrcode_for_gh_3e35b4fbecbe_258.jpg" alt="微信公众号" style="width: 200px; height: 200px;">
-
--------
-
-# 🏬 商用版
-- 支持私有化部署和源码买断
-- 加群联系群主购买
-
-## 功能思维导图
-<img src="./image/91写作商用版简洁思维导图.png" alt="微信公众号" style="width: 800px;">
 
 -------
 ### 🤝 贡献指南

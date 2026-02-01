@@ -4,7 +4,7 @@ export const announcements = [
     id: 'v0.7.0',
     version: '0.7.0',
     title: '🎉 AI小说生成v0.7.0 重大更新',
-    date: '2025-01-20',
+    date: '2025-12-22',
     priority: 1, // 优先级，数字越大越重要
     content: `
 # 🎉 欢迎使用AI小说生成工具 v0.7.0
@@ -16,23 +16,29 @@ export const announcements = [
 - [本地部署教程](https://www.bilibili.com/video/BV1AYKgzAEne)
 
 ### 💡 快速开始
-1. 选择 **91写作官方API** (推荐新手)
+1. 选择 科哥API中转站API** (推荐新手)
 2. 购买API密钥并输入
 3. 选择合适的AI模型
 
 ## 🛒 获取API密钥
 
 点击配置页面的**前往购买**按钮，或访问：
-[淘宝购买链接](https://item.taobao.com/item.htm?ft=t&id=938261705242)
+[https://api.kegeai.top/register?aff=DjMp](https://api.kegeai.top/register?aff=DjMp)
 
+# 全球api中转站最卷
+- 低至0.59元=1美元：https://api.kegeai.top/register?aff=DjMp 
+- 邀请链接注册之后免费获得0.4刀免费体验！
+- 创建令牌时设置用户分组为【自动选择】
+
+# 使用图文教程：
+- https://kege-aigc.feishu.cn/docx/Gr5wddbYwogvkSxYfdxc7ou1nFb?from=from_copylink
 ## 💬 技术支持
 
-遇到问题？加入我们的交流群：**QQ群：468734087**
-<img src="../../image/qrcode_1749609318081.jpg" alt="QQ群" style="height: 300px;">
+遇到问题？加入我们的交流微信群：
+<img src="https://ucompshare-picture.s3-cn-wlcb.s3stor.compshare.cn/VUYxnnVGzYDE8APJ%2F1760113447194.png" alt="微信群" style="height: 300px;">
 
 **微信公众号：**
-<img src="../../image/qrcode_for_gh_3e35b4fbecbe_258.jpg" alt="微信公众号" style="width: 200px; height: 200px;">
-
+### 科哥玩AI
 
 
 
@@ -55,11 +61,6 @@ export const announcements = [
 ### 🛠️ 系统优化
 - **修复若干bug问题**: 提升系统稳定性和用户体验
 
-### 🤖 支持的AI模型
-- **Claude-4 Sonnet**: ￥0.1/次 - 默认推荐，性能出色
-- **Claude Opus 4**: ￥0.5/次 - 顶级性能，创作能力超强
-- **Claude-3.7 Sonnet Thinking**: ￥0.2/次 - 具备思维链推理
-- **Claude-3.7 Sonnet**: ￥0.1/次 - 经济实用选择
 
 ## 🚀 更多功能
 

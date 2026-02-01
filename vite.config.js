@@ -24,7 +24,8 @@ export default defineConfig({
     }
   },
   server: {
-    port: 7520,
-    open: true
+    port: 7860,
+    open: false,
+    host: '0.0.0.0'
   }
 })
