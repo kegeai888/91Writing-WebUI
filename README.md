@@ -164,8 +164,8 @@ npm >= 8.0.0 或 pnpm >= 7.0.0 (推荐)
 ### 安装与运行
 ```bash
 # 克隆仓库
-git clone https://github.com/qq36545/91Writing
-cd 91-writer
+git clone https://github.com/kegeai888/91Writing-WebUI
+cd 91Writing-WebUI
 
 # 安装依赖
 pnpm install
